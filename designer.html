@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Designer | SnapDecor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="logo" href="index.html">SnapDecor<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="designer.html">Room Designer</a></li>
+        <li><a href="mydesigns.html">My Designs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-heading container">
+      <p class="eyebrow">LET'S GET CREATIVE</p>
+      <h1>Design your room</h1>
+      <p>Upload a room photo, choose a colour, and add furniture.</p>
+    </section>
+
+    <section class="designer-layout container">
+      <aside class="tool-panel">
+        <div class="panel-title"><span class="panel-number">01</span>
+          <div>
+            <h2>Your tools</h2>
+            <p>Make it your own</p>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <label class="tool-label" for="roomUpload">Upload room photo</label>
+          <input class="file-input" type="file" id="roomUpload" accept="image/png,image/jpeg,image/webp">
+          <small class="helper-text">JPG, PNG or WEBP · Maximum 5 MB</small>
+        </div>
+
+        <div class="tool-group">
+          <label class="tool-label" for="roomColor">Room colour effect</label>
+          <div class="colour-row"><input type="color" id="roomColor" value="#d9c4ad"><span
+              id="colourValue">#D9C4AD</span></div>
+          <small class="helper-text">This adds a gentle tint over the full photo.</small>
+        </div>
+
+        <div class="tool-group">
+          <p class="tool-label">Add furniture</p>
+          <div class="furniture-grid">
+            <button class="furniture-btn" type="button" data-furniture="🛋️"><span>🛋️</span>Sofa</button>
+            <button class="furniture-btn" type="button" data-furniture="🪑"><span>🪑</span>Chair</button>
+            <button class="furniture-btn" type="button" data-furniture="🪴"><span>🪴</span>Plant</button>
+            <button class="furniture-btn" type="button" data-furniture="🛏️"><span>🛏️</span>Bed</button>
+            <button class="furniture-btn" type="button" data-furniture="🪞"><span>🪞</span>Mirror</button>
+            <button class="furniture-btn" type="button" data-furniture="💡"><span>💡</span>Lamp</button>
+          </div>
+          <small class="helper-text">Choose a piece, then drag it around the room.</small>
+        </div>
+
+        <div class="tool-actions">
+          <button class="button button-primary button-full" id="saveDesign" type="button">Save my design</button>
+          <button class="button button-outline button-full" id="clearFurniture" type="button">Clear furniture</button>
+          <button class="text-button" id="resetRoom" type="button">Reset room</button>
+        </div>
+        <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-top">
+          <div>
+            <h2>Room preview</h2>
+            <p>Drag the furniture to arrange your space.</p>
+          </div><span class="preview-badge">LIVE PREVIEW</span>
+        </div>
+        <div class="room-canvas" id="roomCanvas">
+          <div class="empty-state" id="roomPlaceholder">
+            <div class="empty-icon">▧</div>
+            <h3>Your room starts here</h3>
+            <p>Upload a room photo using the panel on the left.</p>
+          </div>
+          <img id="roomImage" alt="Your uploaded room preview">
+          <div class="colour-overlay" id="colourOverlay"></div>
+          <div id="furnitureContainer"></div>
+        </div>
+        <p class="preview-tip">Tip: Select a furniture item and drag it to a new position. Click an item and press
+          Delete to remove it.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 SnapDecor. Made with creativity.</p>
+  </footer>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/designer.js"></script>
+</body>
+
+</html>

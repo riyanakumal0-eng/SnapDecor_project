@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Designs | SnapDecor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="logo" href="index.html">SnapDecor<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="designer.html">Room Designer</a></li>
+        <li><a class="active" href="mydesigns.html">My Designs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-heading container">
+      <p class="eyebrow">YOUR CREATIVE COLLECTION</p>
+      <h1>My designs</h1>
+      <p>Your saved room ideas, all in one place.</p>
+    </section>
+    <section class="container saved-section">
+      <div class="saved-toolbar">
+        <div>
+          <h2>Saved rooms</h2>
+          <p id="designCount">0 designs saved</p>
+        </div><a class="button button-primary" href="designer.html">+ Create a design</a>
+      </div>
+      <div class="saved-grid" id="savedGrid"></div>
+      <div class="empty-saved" id="emptySaved">
+        <div class="empty-icon">♡</div>
+        <h3>No saved designs yet</h3>
+        <p>When you save a room from the designer, it will appear here.</p>
+        <a class="button button-primary" href="designer.html">Start designing</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 SnapDecor. Made with creativity.</p>
+  </footer>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const savedGrid = document.getElementById("savedGrid");
+    const emptySaved = document.getElementById("emptySaved");
+    const designCount = document.getElementById("designCount");
+
+    function displayDesigns() {
+      const designs = getSavedDesigns();
+      savedGrid.innerHTML = "";
+      designCount.textContent = designs.length + (designs.length === 1 ? " design saved" : " designs saved");
+      emptySaved.hidden = designs.length > 0;
+
+      designs.forEach(function (design) {
+        const card = document.createElement("article");
+        card.className = "saved-card";
+
+        const image = document.createElement("img");
+        image.src = design.image;
+        image.alt = design.name;
+
+        const details = document.createElement("div");
+        details.className = "saved-card-details";
+
+        const title = document.createElement("h3");
+        title.textContent = design.name;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(design.createdAt).toLocaleString();
+
+        const furniture = document.createElement("p");
+        furniture.textContent = design.items.length + (design.items.length === 1 ? " furniture item" : " furniture items");
+
+        const actions = document.createElement("div");
+        actions.className = "saved-card-actions";
+
+        const openButton = document.createElement("button");
+        openButton.className = "button button-primary";
+        openButton.textContent = "Edit design";
+        openButton.addEventListener("click", function () {
+          localStorage.setItem("snapdecor_edit_id", design.id);
+          window.location.href = "designer.html";
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "button button-outline";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", function () {
+          if (confirm("Delete this saved design?")) {
+            deleteSavedDesign(design.id);
+            displayDesigns();
+          }
+        });
+
+        actions.append(openButton, deleteButton);
+        details.append(title, date, furniture, actions);
+        card.append(image, details);
+        savedGrid.appendChild(card);
+      });
+    }
+
+    displayDesigns();
+  </script>
+</body>
+
+</html>
